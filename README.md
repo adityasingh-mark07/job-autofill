@@ -47,3 +47,6 @@ Details and resume stay in this Chrome profile's extension storage. The extensio
 
 ## Tests
 `node --test test/*.test.mjs` checks the matching rules. `test/workday.html` and `test/successfactors.html` are mock portals; serve this folder with any static server to open them.
+
+## License
+[MIT](LICENSE)
