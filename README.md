@@ -1,4 +1,6 @@
-# Job Autofill for Workday and SuccessFactors
+# Job Autofill
+
+A Chrome extension for job applications on Workday and SuccessFactors sites. Not affiliated with or endorsed by Workday or SAP.
 
 Save your details once. On each application, the extension fills them in and moves through the pages. You review and submit.
 
@@ -38,6 +40,8 @@ If a careers site uses its own web address, click the extension's icon and choos
 
 ## Privacy
 Details and resume stay in this Chrome profile's extension storage. The extension sends nothing to any server of its own. That storage is not encrypted. **Export details** creates a readable file, so store it carefully.
+
+See the [privacy policy](PRIVACY.md).
 
 ## Known limits
 - Forms must be in English.

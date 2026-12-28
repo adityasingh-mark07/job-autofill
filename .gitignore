@@ -7,3 +7,4 @@ job-autofill-details*.json
 *.pem
 .DS_Store
 .claude/
+dist/

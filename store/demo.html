@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Example application</title>
+<style>body{margin:0;background:#f4f5f7;color:#202a35;font:15px/1.45 system-ui,sans-serif}header{background:#2b3a55;color:#fff;padding:18px 48px;font-size:18px;font-weight:600}main{width:760px;margin:26px 0 0 48px;background:#fff;border:1px solid #dadfe5;border-radius:8px;padding:22px 28px}h1{font-size:23px;margin:0 0 12px}h2{font-size:18px;margin:16px 0 4px}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}label{display:block;font-weight:500;margin-bottom:4px}input,select,textarea{box-sizing:border-box;width:100%;padding:8px 10px;font:inherit;border:1px solid #b9c2cc;border-radius:5px;background:#fff}.w{grid-column:1/-1}</style>
+<header>Example Company careers</header><main id="m"></main>
+<script>
+const P={firstName:'Asha',lastName:'Verma',email:'asha.verma@example.com',phoneCode:'+91',phone:'98765 43210',phoneType:'Mobile',address1:'12 Lake Road',address2:'Flat 4B',city:'Pune',state:'Maharashtra',postalCode:'411001',country:'India',howHeard:'LinkedIn',noticePeriod:'30 days',skills:'Python, SQL, Tableau',linkedin:'https://www.linkedin.com/in/example',gender:'Female',
+experience:[{title:'Data Analyst',company:'Acme Ltd',location:'Pune',current:true,startDate:'2022-04',description:'Built weekly sales reports for five regions.'},{title:'Intern',company:'Globex',location:'Delhi',current:false,startDate:'2021-01',endDate:'2022-03',description:'Cleaned and checked survey data.'}],
+education:[{school:'Example University',level:'Bachelors',degree:'B.Tech',field:'Computer Science',startDate:'2017-07',endDate:'2021-05'}],answers:[]};
+sessionStorage.saved=JSON.stringify({profile:P});
+const f=(id,l,t='',c='')=>`<div class="${c}"><label for="${id}">${l}</label>${t||`<input id="${id}">`}</div>`,sel=(id,o)=>`<select id="${id}"><option value="">Select</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const job=n=>`<h2>Work Experience ${n}</h2><div class="g">${f('c'+n,'Company *')}${f('t'+n,'Job Title *')}${f('r'+n,'Reason for leaving *')}${f('e'+n,'Employment type *',sel('e'+n,['Permanent','Contract','Internship']))}</div>`;
+const V={1:`<h1>My information</h1><div class="g">${f('a','First Name *')}${f('b','Last Name *')}${f('c','Email Address *')}${f('d','Phone Number *')}${f('ad','Address *','','w')}${f('co','Country *',sel('co',['Canada','India','United States']))}${f('h','How did you hear about us? *',sel('h',['Company website','LinkedIn','Friend']))}${f('l','LinkedIn')}${f('n','Notice period *')}${f('g','Gender',sel('g',['Female','Male','Prefer not to say']),'w')}</div>`,
+2:`<h1>Application questions</h1><div class="g">${f('n','Notice period *')}${f('lo','Current location *')}${f('p','House and locality *','','w')}${f('s','Which shift do you prefer? *',sel('s',['Day','Evening','Night']),'w')}</div>`,
+3:`<h1>My experience</h1>${job(1)}${job(2)}`};
+const v=new URLSearchParams(location.search).get('v')||1;document.getElementById('m').innerHTML=V[v];
+</script>
+<script src="../test/shim.js"></script><script src="../src/match.js"></script><script src="../src/dom.js"></script><script src="../src/engine.js"></script><script src="../src/panel.js"></script></html>
