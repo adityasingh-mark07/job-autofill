@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>My details · Job Autofill</title>
+<style>
+  :root { --bg:#f3f6f7; --card:#fff; --fg:#1d2733; --dim:#566372; --line:#c9d2da; --go:#14655a; --onGo:#fff; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12181e; --card:#1b232c; --fg:#e8edf2; --dim:#a5b1bd; --line:#3d4a56; --go:#6fd0bf; --onGo:#0d2a25; } }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 20px 110px; }
+  h1 { font-size: 28px; margin: 0 0 6px; } h2 { font-size: 19px; margin: 0 0 4px; } .dim, small { color: var(--dim); } p { margin: 0 0 12px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 18px; margin-top: 12px; }
+  .wide { grid-column: 1 / -1; } label { display: block; font-weight: 500; } small { display: block; font-weight: 400; }
+  input:not([type=checkbox]):not([type=file]), select, textarea { width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; }
+  textarea { min-height: 110px; resize: vertical; } .check { display: flex; gap: 8px; align-items: center; }
+  .extra { border-left: 3px solid var(--line); padding-left: 14px; margin-top: 14px; } .extra button { margin-top: 10px; }
+  .entry { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 4px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+  .go { background: var(--go); border-color: var(--go); color: var(--onGo); font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--go); outline-offset: 2px; } .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .bar { position: fixed; inset: auto 0 0; background: var(--card); border-top: 1px solid var(--line); }
+  .bar div { max-width: 760px; margin: auto; padding: 12px 20px; display: flex; gap: 14px; align-items: center; }
+</style></head><body>
+<form id="form"><div class="page">
+  <h1>My details</h1>
+  <p class="dim">Saved in this Chrome profile only and never uploaded. The storage is not encrypted, so anyone using your computer account could read it. Don't put passwords or ID numbers here.</p>
+  <section><h2>Resume</h2><p class="dim">PDF or Word, up to 5 MB.</p>
+    <label>Resume file<br><input type="file" id="resume" accept=".pdf,.doc,.docx"></label>
+    <div class="actions"><span id="resumeName" class="dim">No resume saved.</span><button type="button" id="resumeRemove" hidden>Remove resume</button></div></section>
+  <div id="sections"></div>
+  <section><h2>Settings and backup</h2>
+    <label class="check"><input type="checkbox" id="autoFill"> Fill each page as soon as it opens</label>
+    <p id="ignoredRow" hidden><span id="ignoredText" class="dim"></span> <button type="button" id="askAgain">Ask about them again</button></p>
+    <div class="actions"><button type="button" id="export">Export details</button><button type="button" id="import">Import details</button><button type="button" id="wipe">Delete everything</button><input type="file" id="importFile" accept=".json" hidden></div></section>
+</div>
+<div class="bar"><div><button class="go">Save details</button><span id="status" role="status"></span></div></div></form>
+<script src="match.js"></script><script src="schema.js"></script><script src="options.js"></script></body></html>

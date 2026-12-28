@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><title>Mock Workday</title><style>body{font:14px system-ui;margin:20px 380px 80px 20px}.off{position:absolute;left:-9999px}[role=listbox]{border:1px solid}</style>
+<main id="app"></main><script src="shim.js"></script>
+<script>
+// Mimics Workday's markup: data-automation-id hooks, listbox buttons, search prompts, repeating rows. State lives outside the DOM, as in React.
+const app = document.getElementById('app'); window.S = { step: +(new URLSearchParams(location.search).get('step') || 0), v: {}, jobs: [], edu: [], submitted: false, trap: '' };
+const h = (s) => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content; };
+let n = 0;
+const txt = (id, label, req = true, o = {}) => `<div data-automation-id="formField-${id.split('--').pop()}"><label for="${id}"><span>${label}${req ? '<abbr aria-hidden="true">*</abbr>' : ''}</span></label><div><input type="${o.type || 'text'}" id="${id}" name="${id.split('--').pop()}" aria-required="${req}" value="${S.v[id] || ''}"></div></div>`;
+const list = (id, label, opts, req = true) => `<div data-automation-id="formField-${id.split('--').pop()}"><label for="${id}"><span>${label}${req ? '<abbr>*</abbr>' : ''}</span></label><div><button type="button" id="${id}" aria-haspopup="listbox" aria-expanded="false" aria-label="${label} ${S.v[id] || 'Select One'} ${req ? 'Required' : ''}" data-opts='${JSON.stringify(opts).replaceAll("'", "&#39;")}'>${S.v[id] || 'Select One'}</button></div></div>`;
+const multi = (id, label, opts, req, many) => `<div data-automation-id="formField-${id.split('--').pop()}"><label for="${id}"><span>${label}${req ? '<abbr>*</abbr>' : ''}</span></label><div data-automation-id="multiSelectContainer"><ul data-automation-id="selectedItemList">${(S.v[id] || []).map((x) => `<li data-automation-id="selectedItem"><p data-automation-id="promptOption">${x}</p></li>`).join('')}</ul><input id="${id}" data-uxi-widget-type="selectinput" data-many="${many || ''}" placeholder="Search" data-multi='${JSON.stringify(opts)}'></div></div>`;
+const date = (id, label) => `<fieldset data-automation-id="formField-${id.split('--').pop()}"><legend>${label}<abbr>*</abbr></legend>${['Month', 'Year'].map((p) => `<input id="${id}-dateSection${p}-input" data-automation-id="dateSection${p}-input" role="spinbutton" aria-label="${p}" aria-required="true" value="${S.v[`${id}-dateSection${p}-input`] || ''}">`).join('/')}</fieldset>`;
+const yes = (id, label) => `<fieldset data-automation-id="formField-${id}"><legend>${label}<abbr>*</abbr></legend>${['Yes', 'No'].map((o, i) => `<span><input type="radio" name="${id}" id="${id}${i}" value="${o === 'Yes'}" ${S.v[id] === o ? 'checked' : ''}><label for="${id}${i}">${o}</label></span>`).join('')}</fieldset>`;
+const job = (k) => `<div role="group" aria-labelledby="wh${k}"><h4 id="wh${k}">Work Experience ${S.jobs.indexOf(k) + 1}</h4>${txt(`workExperience-${k}--jobTitle`, 'Job Title')}${txt(`workExperience-${k}--companyName`, 'Company')}${txt(`workExperience-${k}--location`, 'Location', false)}
+ <div data-automation-id="formField-currentlyWorkHere"><input type="checkbox" id="workExperience-${k}--currentlyWorkHere" ${S.v[`workExperience-${k}--currentlyWorkHere`] ? 'checked' : ''}><label for="workExperience-${k}--currentlyWorkHere">I currently work here</label></div>
+ ${date(`workExperience-${k}--startDate`, 'From')}${S.v[`workExperience-${k}--currentlyWorkHere`] ? '' : date(`workExperience-${k}--endDate`, 'To')}<div data-automation-id="formField-roleDescription"><label for="workExperience-${k}--roleDescription">Role Description</label><textarea id="workExperience-${k}--roleDescription">${S.v[`workExperience-${k}--roleDescription`] || ''}</textarea></div></div>`;
+const edu = (k) => `<div role="group" aria-labelledby="eh${k}"><h4 id="eh${k}">Education 1</h4>${txt(`education-${k}--schoolName`, 'School or University')}${list(`education-${k}--degree`, 'Degree', ["Associate's Degree", "Bachelor's Degree", "Master's Degree"])}${multi(`education-${k}--fieldOfStudy`, 'Field of Study', ['Computer Science', 'Computer and Information Science'])}${txt(`education-${k}--gradeAverage`, 'Overall Result (GPA)', false)}</div>`;
+const steps = [
+  () => `<h2>Create Account</h2><form data-automation-id="signInFormo">${`<div class="off"><label for="bee">Enter website. This input is for robots only, do not enter if you're human.</label><input id="bee" name="website" data-automation-id="beecatcher"></div>`}
+   <div data-automation-id="formField-email"><label for="input-4"><span>Email Address<abbr aria-hidden="true">*</abbr></span></label><input type="text" data-automation-id="email" id="input-4" aria-required="true" autocomplete="email"></div>
+   <div data-automation-id="formField-password"><label for="input-5">Password*</label><input type="password" data-automation-id="password" id="input-5" autocomplete="new-password"></div>
+   <div data-automation-id="formField-verifyPassword"><label for="input-6">Verify New Password*</label><input type="password" data-automation-id="verifyPassword" id="input-6" autocomplete="new-password"></div>
+   <div data-automation-id="formField-"><input id="input-7" type="checkbox" data-automation-id="createAccountCheckbox"><label for="input-7">I agree</label></div><div role="button" aria-label="Create Account" data-automation-id="click_filter">Create Account</div></form>`,
+  () => `<h2>My Information</h2>${multi('source--source', 'How Did You Hear About Us?', ['Company Website', 'LinkedIn'], true)}${yes('candidateIsPreviousWorker', 'Have you worked for us before?')}${list('country--country', 'Country', ['Canada', 'India', 'United States of America'])}
+   ${txt('name--legalName--firstName', 'Given Name(s)')}${txt('name--legalName--lastName', 'Family Name')}${txt('address--addressLine1', 'Address Line 1')}${txt('address--city', 'City')}${S.v['country--country'] === 'India' ? list('address--countryRegion', 'State', ['Goa', 'Maharashtra']) : list('address--countryRegion', 'State', ['Texas', 'Ohio'])}${txt('address--postalCode', 'Postal Code')}
+   ${list('phoneNumber--phoneType', 'Phone Device Type', ['Landline', 'Mobile'])}${multi('phoneNumber--countryPhoneCode', 'Country Phone Code', ['Canada (+1)', 'India (+91)', 'United States of America (+1)'], true)}${txt('phoneNumber--phoneNumber', 'Phone Number')}${txt('phoneNumber--extension', 'Phone Extension', false)}`,
+  () => `<h2>My Experience</h2><div role="group" aria-labelledby="Work-Experience-section"><h3 id="Work-Experience-section">Work Experience</h3>${S.jobs.map(job).join('')}<button data-automation-id="add-button" data-add="jobs">${S.jobs.length ? 'Add Another' : 'Add'}</button></div>
+   <div role="group" aria-labelledby="Education-section"><h3 id="Education-section">Education</h3>${S.edu.map(edu).join('')}<button data-automation-id="add-button" data-add="edu">${S.edu.length ? 'Add Another' : 'Add'}</button></div>
+   <div role="group" aria-labelledby="Skills-section"><h3 id="Skills-section">Skills</h3>${multi('skills--skills', 'Type to Add Skills', ['Python', 'SQL', 'Java'], false, 1)}</div>
+   <div role="group" aria-labelledby="Resume-section"><h3 id="Resume-section">Resume/CV</h3><input type="file" id="resumeAttachments--attachments" data-automation-id="file-upload-input-ref" style="display:none"><span id="fname">${S.v.file || ''}</span></div>`,
+  () => `<h2>Application Questions</h2>${list('q1', 'Are you legally authorized to work in this country?', ['Yes', 'No'])}${txt('q2', 'What is your favourite project?')}${txt('q3', 'Notice period')}`,
+  () => `<h2>Voluntary Disclosures</h2>${list('gender', 'Gender', ['Female', 'Male', 'Not Declared'], false)}`,
+  () => `<h2>Review</h2><p>All done</p>`,
+];
+function draw() {
+  app.replaceChildren(h(`<div>${steps[S.step]()}</div>`));
+  if (S.step) app.append(h(`<button data-automation-id="pageFooterNextButton" id="nextB">${S.step === 5 ? 'Submit' : 'Save and Continue'}</button>`));
+}
+const closeList = () => document.querySelectorAll('.pop').forEach((p) => p.remove());
+function pop(at, opts, choose) {
+  closeList(); const u = h('<ul class="pop" role="listbox"></ul>').firstChild;
+  opts.forEach((o) => { const li = h(at.dataset.multi ? `<li role="option" aria-checked="false"><input type="radio"><div data-automation-id="promptOption">${o}</div></li>` : `<li role="option"><div>${o}</div></li>`).firstChild; li.firstChild.onclick = () => { closeList(); choose(o); }; u.append(li); });
+  setTimeout(() => document.body.append(u), 120); // drawn outside the form, after a delay
+}
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.opts) pop(b, JSON.parse(b.dataset.opts), (o) => { S.v[b.id] = o; if (b.id === 'country--country') delete S.v['address--countryRegion']; draw(); });
+  if (b.dataset.add) setTimeout(() => { S[b.dataset.add].push(++n + 3); draw(); }, 100);
+  if (b.id === 'nextB') { if (S.step === 5) S.submitted = true; else setTimeout(() => { S.step++; draw(); }, 200); }
+});
+app.addEventListener('keydown', (e) => { const m = e.target.dataset.multi; if (e.key !== 'Enter' || !m) return; const id = e.target.id, q = e.target.value.toLowerCase();
+  pop(e.target, JSON.parse(m).filter((o) => o.toLowerCase().includes(q)), (o) => { S.v[id] = e.target.dataset.many ? [...(S.v[id] || []), o] : [o]; draw(); }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setTimeout(closeList, 150); });
+app.addEventListener('focusout', (e) => { if (e.target.matches('input:not([type]),input[type=text],textarea') && !e.target.dataset.multi) S.v[e.target.id] = e.target.value; });
+app.addEventListener('change', (e) => { const t = e.target; if (t.type === 'radio') S.v[t.name] = t.value === 'true' ? 'Yes' : 'No'; if (t.type === 'checkbox' && S.step) { S.v[t.id] = t.checked; draw(); } if (t.type === 'file') { S.v.file = t.files[0].name; draw(); } });
+draw();
+</script>
+<script src="../src/match.js"></script><script src="../src/dom.js"></script><script src="../src/engine.js"></script><script src="../src/panel.js"></script>

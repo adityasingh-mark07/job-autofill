@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Real SAPUI5 controls</title><style>body{margin:20px 420px 80px 20px}</style>
+<script src="shim.js"></script>
+<script id="sap-ui-bootstrap" src="https://sdk.openui5.org/resources/sap-ui-core.js" data-sap-ui-theme="sap_horizon" data-sap-ui-libs="sap.m" data-sap-ui-async="true" data-sap-ui-onInit="onInit"></script>
+<h1>Application</h1><div id="content"></div>
+<script>
+// SAP's own controls, which SuccessFactors pages are built from. SAP's JavaScript state, not the DOM, is what gets submitted.
+function onInit() {
+  sap.ui.require(['sap/m/Select', 'sap/m/ComboBox', 'sap/m/MultiComboBox', 'sap/m/CheckBox', 'sap/m/RadioButtonGroup', 'sap/m/RadioButton', 'sap/m/Label', 'sap/m/VBox', 'sap/ui/core/Item'],
+    (Select, ComboBox, Multi, CheckBox, Group, Radio, Label, VBox, Item) => {
+      const items = (xs) => xs.map((t, i) => new Item({ key: 'k' + i, text: t }));
+      window.C = {
+        country: new Select({ forceSelection: false, items: items(['', 'Canada', 'India', 'United States']) }),
+        type: new ComboBox({ items: items(['Landline', 'Mobile']) }),
+        shift: new Select({ forceSelection: false, items: items(['', 'Day', 'Night']) }),
+        langs: new Multi({ items: items(['English', 'Hindi', 'French']) }),
+        worked: new Group({ columns: 2, selectedIndex: -1, buttons: [new Radio({ text: 'Yes' }), new Radio({ text: 'No' })] }),
+        travel: new CheckBox({ text: 'I can travel for work' }),
+      };
+      const box = new VBox();
+      for (const [k, l] of [['country', 'Country'], ['type', 'Phone Type'], ['shift', 'Preferred shift'], ['langs', 'Languages'], ['worked', 'Have you worked for us before?']]) { box.addItem(new Label({ text: l, required: true, labelFor: C[k] })); box.addItem(C[k]); }
+      box.addItem(C.travel); box.placeAt('content');
+      window.state = () => ({ country: C.country.getSelectedItem()?.getText(), type: C.type.getSelectedItem()?.getText(), shift: C.shift.getSelectedItem()?.getText(), langs: C.langs.getSelectedItems().map((i) => i.getText()), worked: C.worked.getSelectedButton()?.getText(), travel: C.travel.getSelected() });
+    });
+}
+</script>
+<script src="../src/match.js"></script><script src="../src/dom.js"></script><script src="../src/engine.js"></script><script src="../src/panel.js"></script>

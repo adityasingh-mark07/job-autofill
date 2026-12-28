@@ -1,0 +1,9 @@
+# Never commit exported personal details, resumes or signing keys
+job-autofill-details*.json
+*.pdf
+*.doc
+*.docx
+*.crx
+*.pem
+.DS_Store
+.claude/

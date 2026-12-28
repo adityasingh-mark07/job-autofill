@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Mock choices</title><style>body{font:14px system-ui;margin:20px 420px 80px 20px}.pop{border:1px solid;width:220px;height:90px;overflow:auto;padding:0;list-style:none}.f{margin-top:12px}.vh{position:absolute;opacity:0}</style>
+<script src="shim.js"></script><h1>Application</h1>
+<!-- Same markup and behaviour as the picker on career5.successfactors.eu: opens only from its button, loads late, only the tick box reacts, saved on close. -->
+<div class="f"><span id="53:_select" aria-label="Career Status" role="combobox" tabindex="0" aria-roledescription="Multi-Select" aria-haspopup="listbox" aria-expanded="false" aria-required="true"><input aria-hidden="true" tabindex="-1" type="text" id="sfin" value="Any"><button type="button" tabindex="-1" id="sfbtn">v</button><input type="hidden" id="sfhid" value=""></span></div>
+<!-- Long list that draws only the visible rows, from a read-only input. -->
+<div class="f"><label for="ctry">Country *</label><input id="ctry" role="combobox" aria-haspopup="listbox" readonly value="" placeholder="Select One"></div>
+<fieldset class="f"><legend>Which shifts can you work? *</legend><input type="checkbox" id="s1" class="vh"><label for="s1">Day</label><input type="checkbox" id="s2" class="vh"><label for="s2">Night</label><input type="checkbox" id="s3" class="vh"><label for="s3">Weekend</label></fieldset>
+<div class="f" role="radiogroup" aria-label="Do you have a driving licence?" aria-required="true"><div role="radio" aria-checked="false" tabindex="0">Yes</div><div role="radio" aria-checked="false" tabindex="0">No</div></div>
+<div class="f"><input type="checkbox" id="em"><label for="em">Email me about new jobs</label></div>
+<div class="f"><input type="checkbox" id="tc" required><label for="tc">I agree to the terms</label></div>
+<script>
+const sf = document.getElementById('53:_select'), picked = new Set(); let sfPop;
+sfbtn.onclick = () => setTimeout(() => { sfPop = document.createElement('div'); sfPop.setAttribute('role', 'listbox'); sfPop.className = 'pop';
+  ['Select all', 'Executive', 'Graduate', 'Professional'].forEach((t, i) => { const d = document.createElement('div'); d.setAttribute('role', 'option'); d.setAttribute('aria-checked', picked.has(t)); d.innerHTML = `<input type="checkbox" id="o${i}" ${picked.has(t) ? 'checked' : ''}><label for="o${i}"><span></span><span>${t}</span></label>`;
+    d.firstChild.onclick = (e) => { e.target.checked ? picked.add(t) : picked.delete(t); d.setAttribute('aria-checked', e.target.checked); sfin.value = [...picked].join(', ') || 'Any'; }; sfPop.append(d); });
+  document.body.append(sfPop); }, 1800);
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (sfPop) { sfPop.remove(); sfPop = null; sfhid.value = [...picked].join(); } document.getElementById('vl')?.remove(); });
+const all = Array.from({ length: 200 }, (_, i) => `Country ${i}`); all[150] = 'India';
+ctry.onclick = () => { if (document.getElementById('vl')) return; const b = document.createElement('div'); b.id = 'vl'; b.className = 'pop'; b.setAttribute('role', 'listbox'); b.innerHTML = `<div style="height:${200 * 20}px;position:relative"></div>`; document.body.append(b);
+  const draw = () => { const s = Math.floor(b.scrollTop / 20); b.firstChild.innerHTML = all.slice(s, s + 6).map((t, i) => `<div role="option" style="position:absolute;top:${(s + i) * 20}px;height:20px"><span>${t}</span></div>`).join(''); }; b.onscroll = draw; draw();
+  b.addEventListener('mousedown', (e) => { if (e.target.tagName === 'SPAN') { ctry.value = e.target.textContent; b.remove(); } }); };
+document.querySelectorAll('[role=radio]').forEach((r) => r.addEventListener('click', () => { document.querySelectorAll('[role=radio]').forEach((x) => x.setAttribute('aria-checked', x === r)); }));
+</script>
+<script src="../src/match.js"></script><script src="../src/dom.js"></script><script src="../src/engine.js"></script><script src="../src/panel.js"></script>

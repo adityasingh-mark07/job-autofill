@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Job Autofill for Workday and SuccessFactors",
+  "version": "0.4.0",
+  "description": "Save your details once and fill job applications from them. Everything stays in this browser. You review and submit.",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "unlimitedStorage", "activeTab", "scripting"],
+  "background": { "service_worker": "src/background.js" },
+  "options_page": "src/options.html",
+  "action": { "default_popup": "src/popup.html", "default_title": "Job Autofill" },
+  "content_scripts": [{
+    "matches": [
+      "https://*.myworkdayjobs.com/*", "https://*.myworkdaysite.com/*",
+      "https://*.successfactors.com/*", "https://*.successfactors.eu/*",
+      "https://*.sapsf.com/*", "https://*.sapsf.eu/*", "https://*.sapsf.cn/*"
+    ],
+    "js": ["src/match.js", "src/dom.js", "src/engine.js", "src/panel.js"],
+    "run_at": "document_idle"
+  }]
+}

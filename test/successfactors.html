@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Mock SuccessFactors</title><style>body{font:14px system-ui;margin:20px 380px 80px 20px}</style>
+<script src="shim.js"></script><div id="app"></div>
+<template id="account"><h1>Create an Account</h1><table>
+<tr><td><label for="fbclc_userName">Email Address: *</label></td><td><input type="text" maxlength="99" id="fbclc_userName" name="fbclc_userName" aria-required="true"></td></tr>
+<tr><td><label for="fbclc_emailConf">Retype Email Address: *</label></td><td><input type="text" id="fbclc_emailConf" name="fbclc_emailConf" aria-required="true"></td></tr>
+<tr><td><label for="fbclc_pwd">Choose Password: *</label></td><td><input type="password" id="fbclc_pwd" name="fbclc_pwd"><input type="button" value="Show"></td></tr>
+<tr><td><label for="fbclc_pwdConf">Retype Password: *</label></td><td><input type="password" id="fbclc_pwdConf"></td></tr>
+<tr><td><label for="fbclc_fName">First Name: *</label></td><td><input id="fbclc_fName" name="fbclc_fName" type="text"></td></tr>
+<tr><td><label for="fbclc_lName">Last Name: *</label></td><td><input id="fbclc_lName" name="fbclc_lName" type="text"></td></tr>
+<tr><td><label for="fbclc_country">Country/Region of Residence:*</label></td><td><select id="fbclc_country" aria-label="Country/Region of Residence" aria-required="true"><option value="">- Select -</option><option value="IO">British Indian Ocean Territory</option><option value="IN">India</option></select></td></tr>
+<tr><td>Make My Profile Visible to:*</td><td><input type="radio" name="fbclc_searPref" value="1" aria-label="Any company recruiter worldwide."><input type="radio" name="fbclc_searPref" value="2" aria-label="Only recruiters managing jobs I apply to."></td></tr>
+<tr><td><label for="fbclc_emailEnabled">Notification:</label></td><td><input type="checkbox" id="fbclc_emailEnabled"></td></tr></table><button>Create Account</button></template>
+<template id="apply"><h1>Apply</h1><h2>My Documents</h2><div><span>Resume *</span><input type="file" id="55:file" accept=".pdf,.docx"></div>
+<h2>Previous Employment</h2><div id="jobs"></div><a role="button" href="#" id="add">Add</a>
+<h2>Education</h2><div><label for="70:_txt">School</label><input id="70:_txt"><label for="71:_txt">Graduation Date</label><input id="71:_txt" placeholder="MM/DD/YYYY"></div>
+<h2>Job-Specific Information</h2><div><label for="80:_txt">Emergency Contact Phone</label><input id="80:_txt"></div><div><label for="81:_txt">Current Employer</label><input id="81:_txt"></div><div><label for="82:_txt">Notice Period *</label><input id="82:_txt" role="combobox" aria-controls="lb"><ul id="lb" role="listbox" hidden><li role="option">15 days</li><li role="option">30 days</li></ul></div><button>Submit</button></template>
+<script>
+const step = new URLSearchParams(location.search).get('step') || 'account'; app.append(document.getElementById(step).content.cloneNode(true));
+let n = 10; window.submitted = false;
+document.querySelectorAll('button').forEach((b) => b.onclick = () => submitted = true);
+const row = () => { const i = n += 10; jobs.insertAdjacentHTML('beforeend', `<div class="r"><label for="${i}:_txt">Company Name *</label><input id="${i}:_txt"><label for="${i + 1}:_txt">Job Title</label><input id="${i + 1}:_txt"><label for="${i + 2}:_txt">Start Date</label><input id="${i + 2}:_txt" placeholder="DD.MM.YYYY"><label for="${i + 3}:_txt">End Date</label><input id="${i + 3}:_txt" placeholder="DD.MM.YYYY"></div>`); };
+if (step === 'apply') { row(); add.onclick = (e) => { e.preventDefault(); setTimeout(row, 100); };
+  const c = document.getElementById('82:_txt'), l = document.getElementById('lb'); c.oninput = () => l.hidden = false; l.onclick = (e) => { c.value = e.target.textContent; l.hidden = true; }; }
+</script>
+<script src="../src/match.js"></script><script src="../src/dom.js"></script><script src="../src/engine.js"></script><script src="../src/panel.js"></script>
