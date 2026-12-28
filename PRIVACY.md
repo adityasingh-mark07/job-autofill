@@ -27,4 +27,4 @@ The use of information follows the Chrome Web Store User Data Policy, including 
 - **Export details** saves a readable file to your computer. Keep it somewhere safe.
 
 ## Changes and contact
-Changes to this policy are published on this page with a new date. For questions, open an issue at https://github.com/adityasingh-mark07/job-autofill-/issues. Issues are public, so don't include personal details.
+Changes to this policy are published on this page with a new date. For questions, open an issue at https://github.com/adityasingh-mark07/job-autofill/issues. Issues are public, so don't include personal details.

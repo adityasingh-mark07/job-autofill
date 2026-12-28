@@ -40,8 +40,8 @@ Job Autofill is an independent project. It is not affiliated with or endorsed by
 **Store icon:** icons/128.png
 **Screenshots:** store/screenshot-1.png to store/screenshot-4.png
 **Small promo tile:** store/promo-440x280.png
-**Homepage URL:** https://github.com/adityasingh-mark07/job-autofill-
-**Support URL:** https://github.com/adityasingh-mark07/job-autofill-/issues
+**Homepage URL:** https://github.com/adityasingh-mark07/job-autofill
+**Support URL:** https://github.com/adityasingh-mark07/job-autofill/issues
 
 ## Privacy tab
 
@@ -66,7 +66,7 @@ Fill in job application forms with details the user has saved in the extension.
 
 Leave the other types unticked. Read the three certification statements and tick them if you agree. They match how the extension works: data is not sold, not used for unrelated purposes, and not used for creditworthiness or lending.
 
-**Privacy policy URL:** https://github.com/adityasingh-mark07/job-autofill-/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/adityasingh-mark07/job-autofill/blob/main/PRIVACY.md
 
 ## Distribution tab
 
